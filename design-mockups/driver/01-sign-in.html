@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>Driver: Sign in</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@500;700;800&display=swap">
+<style>
+body{margin:0}a{color:#0B7347}a:hover{color:#085434}
+body{min-height:100vh;background:#FFFFFF}
+@media (min-width:500px){
+  body{display:flex;align-items:center;justify-content:center;background:#DDE1E8;padding:24px 0;box-sizing:border-box}
+  .screen{flex:none;border-radius:36px;overflow:hidden;box-shadow:0 20px 60px rgba(20,24,33,.25)}
+}
+@media (min-width:500px) and (max-height:900px){.screen{zoom:.85}}
+@media (min-width:500px) and (max-height:760px){.screen{zoom:.72}}
+</style>
+</head>
+<body>
+<div class="screen" style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #141821; font-family: 'Plus Jakarta Sans', 'Noto Sans Bengali', sans-serif; padding: 72px 24px 32px; display: flex; flex-direction: column; gap: 28px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <div style="width: 64px; height: 64px; border-radius: 18px; background: #0B7347; display: flex; align-items: center; justify-content: center">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.5"></circle><path d="M3.5 10.5h6M14.5 10.5h6M12 14.5V21"></path></svg>
+    </div>
+    <span style="border-radius: 20px; background: #E7F5ED; color: #085434; padding: 6px 14px; font-size: 13px; font-weight: 700">Driver</span>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <h1 style="margin: 0; font-size: 30px; line-height: 1.2; font-weight: 800">Start accepting rides</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #545C6B">Sign in with your registered mobile number.</p>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <label for="phone" style="font-size: 13px; font-weight: 600">Mobile number</label>
+    <div style="display: flex; gap: 8px">
+      <div style="height: 54px; padding: 0 14px; border-radius: 14px; background: #F1F3F7; display: flex; align-items: center; font-size: 16px; font-weight: 600">+880</div>
+      <input id="phone" type="tel" value="1XXX XXXXXX" style="flex: 1; min-width: 0; height: 54px; box-sizing: border-box; border: 1.5px solid #C9CFDA; border-radius: 14px; padding: 0 16px; font: 600 16px 'Plus Jakarta Sans', sans-serif; color: #141821">
+    </div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <label for="otp" style="font-size: 13px; font-weight: 600">4-digit code sent by SMS</label>
+    <input id="otp" inputmode="numeric" value="7 3 0 5" style="height: 54px; box-sizing: border-box; border: 2px solid #0B7347; border-radius: 14px; padding: 0 16px; font: 700 22px 'Plus Jakarta Sans', sans-serif; letter-spacing: 6px; text-align: center; color: #141821">
+    <button style="align-self: flex-start; height: 44px; border: 0; background: none; padding: 0; font: 600 14px 'Plus Jakarta Sans', sans-serif; color: #0B7347">Resend code</button>
+  </div>
+  <div style="flex: 1"></div>
+  <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #545C6B; text-align: center">New driver? Our team verifies your licence and vehicle before your first sign-in.</p>
+  <a href="02-offline.html" style="height: 56px; border-radius: 16px; background: #0B7347; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700">Verify and continue</a>
+</div>
+</body>
+</html>
