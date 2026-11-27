@@ -2,6 +2,8 @@
 
 Standalone **Go** API for ride-sharing: auth, trip requests, driver matching, and trip lifecycle management.
 
+**Browse design mock-ups online: https://sayeed1999.github.io/ride-sharing-golang-api/** (Deployed through [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml))
+
 ## Documentation
 
 [`docs/AGENTS.md`](./docs/AGENTS.md) is the single source of truth for AI-first workflows. Root `AGENTS.md` and `CLAUDE.md` point to it.
