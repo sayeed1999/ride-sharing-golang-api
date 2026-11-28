@@ -79,4 +79,60 @@ Set Status: APPROVED on R-01, R-02, R-03, R-04, R-05, R-06, R-07, R-08, R-09, R-
 
 Return RESULT block plus a short user-facing summary of what is now APPROVED and how the open questions were closed. Architect may run after this if Outcome is done.
 
+[2026-11-28T21:58:00+06:00] [prompt]
+You are product-owner. Follow skills/flow and skills/write-prd. Do one input: notes from the user changing approved MVP scope.
+
+Workspace: /Users/sayeed_1999/Dev/ride-sharing-golang-api
+Today: 2026-11-28, timezone UTC+6. Log this full prompt to prompt_log/YYYY_MM_DD.txt. Do not start another agent. Do not write architecture, contracts, or code. Do not use tech terms (endpoints, tables, frameworks) in the PRD.
+
+## User request (verbatim intent)
+Add in the PRD that a driver who is not verified cannot take rides. On the login screen, on submit, they are told to contact the helpline (for manual validation). This also adds a lightweight admin interface who approves drivers manually.
+
+## What this means (do not invent extra features)
+- Unverified drivers must not take rides (cannot go online / accept / complete rides).
+- Driver login submit: if the driver is not verified, they see a message to contact the helpline for manual validation. They do not enter the ride-taking flow.
+- After the team/admin approves them, they can sign in (SMS as already approved) and take rides.
+- Add a lightweight admin experience: a person on the team can approve (verify) drivers by hand. Keep it lightweight: approve/verify a pending driver so they can take rides. Do not invent full KYC upload, document OCR, ratings, payments, or a large ops suite.
+- How a driver becomes pending: consistent with login-screen submit + helpline. A driver can attempt sign-in with their mobile number; if not verified, they are told to contact helpline. Admin then approves that driver. Do not add in-app licence photo upload unless the user asked (they did not).
+- Customers unchanged.
+- SMS +880 4-digit code remains for successful driver sign-in of verified drivers (R-02).
+
+## Files to update
+- docs/prd.md: roles (add Admin), requirements index, journeys, out of scope, open questions.
+- docs/prd/R-02.md: verified vs unverified on login submit; unverified cannot take rides; helpline message.
+- New requirement file(s) as needed (e.g. admin approves a driver). One requirement = one testable behavior. Split "and"s.
+- Related files if acceptance must say unverified cannot go online/accept (R-05, R-06) — only if needed so they stay consistent; do not drive-by rewrite.
+- docs/decisions.md: log choices.
+
+## 10-requirement MVP cap
+R-01–R-10 are already APPROVED MUST. This is an explicit user expansion of MVP.
+- Prefer: keep R-01–R-10 IDs; add R-11 (and R-12 only if you must split two behaviors: e.g. login-block vs admin-approve).
+- If you would exceed 10 MVP files, log in decisions.md that the user overrode the 10-cap to add admin verification. Do not drop R-01–R-10. Do not put admin in Out of scope — the user put it in MVP.
+- New requirements: Status DRAFT (user has not approved the new IDs yet), Stage MVP, Priority MUST, Source notes.
+- Do not set the new IDs to APPROVED. Do not un-approve R-01–R-10 unless their text change is the same behavior plus this constraint.
+- Updating R-02 in place is allowed; keep it APPROVED if it is still the same sign-in requirement with the new unverified/helpline rule folded in. If that is a stretch, leave R-02 APPROVED and put the block/helpline in the new requirement — pick the simpler option and log it.
+
+## Out of scope cleanup
+Remove or rewrite lines that contradict this (e.g. "Admin tools for verifying drivers" as out of scope; "Creating or verifying driver accounts inside these apps (the team does that before first sign-in)"). Keep out of scope: in-app licence/vehicle paper upload, large admin suites, driver self-serve signup with documents.
+
+## Open questions
+Only leave a question if the files cannot settle it. Prefer deciding: helpline is a contact message only (no in-app chat). Admin is a simple approve action on drivers waiting for validation. Log decisions.
+
+## Finish
+Update index titles/status to match files. End with RESULT. Outcome: question if the user must approve the new R-ID(s); done only if no new IDs and everything stays approved. Return a short user-facing summary of what changed and whether they need to approve new requirements.
+
+[2026-11-28T22:00:00+06:00] [prompt]
+You are product-owner. Follow skills/flow and skills/write-prd. Do one input: approve R-11 and R-12.
+
+Workspace: /Users/sayeed_1999/Dev/ride-sharing-golang-api
+Today: 2026-11-28, timezone UTC+6. Log this prompt to prompt_log/YYYY_MM_DD.txt. Do not start another agent. Do not write architecture or code.
+
+User said: approved — meaning approve R-11 and R-12 for MVP as you asked.
+
+Set Status: APPROVED on R-11 and R-12 in docs/prd/R-11.md, docs/prd/R-12.md, and the index in docs/prd.md section 4. Do not change requirement behavior. Do not un-approve R-01–R-10. Open questions stay None unless a file is inconsistent — then only fix the status/index mismatch.
+
+Log a decisions.md line: product-owner | approve R-11 R-12 | user approved both DRAFT MVP MUST items.
+
+End with RESULT. Outcome: done. Short user-facing note that R-11 and R-12 are APPROVED and architect may run.
+
 
