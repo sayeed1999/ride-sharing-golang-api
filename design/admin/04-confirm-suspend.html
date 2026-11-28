@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin: Confirm suspend</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<!-- R-IDs: R-12 -->
+<div class="screen admin">
+  <div class="top">
+    <h1>Drivers</h1>
+    <a class="out" href="01-sign-in.html">Sign out</a>
+  </div>
+  <div class="field">
+    <label for="phone">Search by phone number</label>
+    <input id="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="01700-000001">
+  </div>
+  <div class="tabs">
+    <a href="02-pending.html">Pending (3)</a>
+    <span class="on">Approved (2)</span>
+    <a href="05-suspended.html">Suspended (1)</a>
+  </div>
+  <div>
+    <div class="row">
+      <div class="who">
+        <b>01600-000004</b>
+        <span>Sample Driver 4</span>
+      </div>
+      <a class="cancel" href="03-approved.html">Cancel</a>
+      <a class="act danger" href="05-suspended.html">Confirm suspend</a>
+    </div>
+    <div class="row">
+      <div class="who">
+        <b>01500-000005</b>
+        <span>Sample Driver 5</span>
+      </div>
+      <a class="act ghost" href="04-confirm-suspend.html">Suspend</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>

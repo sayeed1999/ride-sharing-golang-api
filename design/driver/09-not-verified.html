@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=390">
+<title>Driver: Not verified</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.notice {
+  margin: 0;
+  padding: 16px;
+  border-radius: 16px;
+  background: #FDECEC;
+  color: var(--danger);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 600;
+}
+.helpline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+}
+.helpline b { font-size: 16px; }
+.helpline span { color: var(--muted); font-size: 14px; font-weight: 600; }
+.back {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+</style>
+</head>
+<body>
+<!-- R-IDs: R-11 -->
+<div class="screen">
+  <div class="brand">
+    <div class="mark">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="2.5"></circle><path d="M3.5 10.5h6M14.5 10.5h6M12 14.5V21"></path></svg>
+    </div>
+    <span class="pill">Driver</span>
+  </div>
+  <div style="display:flex;flex-direction:column;gap:8px">
+    <h1>You cannot take rides yet</h1>
+    <p class="lede">This number is not verified. Contact the helpline for manual validation. You cannot go online, accept a ride, or complete one.</p>
+  </div>
+  <p class="notice">Sign-in stopped. The ride-taking flow stays closed until the team approves you.</p>
+  <div class="helpline">
+    <b>Helpline</b>
+    <span>+880 1700 111 222</span>
+    <span>A phone call for manual identity validation.</span>
+  </div>
+  <a class="primary" href="tel:+8801700111222">Call the helpline</a>
+  <div class="grow"></div>
+  <a class="back" href="01-sign-in.html">Back to sign in</a>
+</div>
+</body>
+</html>

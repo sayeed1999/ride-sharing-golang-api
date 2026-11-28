@@ -135,4 +135,77 @@ Log a decisions.md line: product-owner | approve R-11 R-12 | user approved both 
 
 End with RESULT. Outcome: done. Short user-facing note that R-11 and R-12 are APPROVED and architect may run.
 
+[2026-11-28T22:05:00+06:00] [prompt]
+You are the ui-ux-designer. Follow skills/flow and skills/wireframe-html and your agent file at /Users/sayeed_1999/.agents/agents/ui-ux-designer.agent.md. Workspace: /Users/sayeed_1999/Dev/ride-sharing-golang-api
+
+Input: screens (extend existing design). This is a gap fix, not a redesign.
+
+## What is already true
+- docs/prd.md and docs/prd/R-01.md through R-12.md are APPROVED. Read them.
+- design/ already has customer/ (01–08) and driver/ (01–08) for the verified cash-ride journeys. design/index.html lists those screens.
+- design/driver/01-sign-in.html has one forward link, "Verify and continue", to 02-offline.html. There is no unverified-driver screen and no admin surface.
+- Do not redo or restyle existing customer or driver screens except the smallest link change on driver sign-in so the unverified path is reachable.
+
+## Gap to close (PRD is the source of truth)
+Journey J-03 Get approved to take rides: R-11 -> R-12 -> R-02
+
+R-11 (docs/prd/R-11.md), Role: Driver:
+An unverified driver who submits sign-in is told to contact the helpline for manual validation and cannot take rides.
+Acceptance:
+- Given I am not verified, When I submit sign-in on the driver app with my mobile number, Then I see a message to contact the helpline for manual validation and I do not enter the ride-taking flow.
+- Given I am not verified, When I would otherwise go online, accept, or complete a ride, Then I cannot.
+
+R-12 (docs/prd/R-12.md), Role: Admin:
+A person on the team approves a driver who is waiting for validation so that driver can sign in and take rides.
+Acceptance:
+- Given a driver is waiting for validation after they tried to sign in, When I approve that driver, Then they can sign in with SMS and take rides.
+- Given I am on the team, When I open the admin tool, Then I can see drivers waiting for validation and approve one of them.
+
+PRD constraints you must not violate:
+- Non-goal: in-app licence or vehicle-paper upload. Do not add upload screens.
+- Out of scope: chat with the helpline (including in-app messages). Contact is a phone call, not a chat thread.
+- Out of scope: a large operations suite (reject, suspend, notes, bulk actions, or anything beyond approving a pending driver). The admin tool is a lightweight panel: list people waiting, approve one.
+- Out of scope: driver self-serve signup.
+- Platform includes web for the team tool. Customer and driver stay mobile screens.
+
+## How to design it (wireframe-html)
+- New surface folder: design/admin/ for the team tool. New driver screen(s) stay in design/driver/.
+- One HTML file per screen. Filename NN-name.html in journey order.
+- Suggested smallest set (you may name files to match existing style; do not add extra screens):
+  1. Driver blocked screen after unverified sign-in: message to contact the helpline for manual identity validation, a tel: link that leaves the product (href="tel:..." is allowed), and a back link to driver sign-in. No link into 02-offline.html or any later ride screen.
+  2. Admin list of drivers waiting for validation (fake hardcoded names and +880 numbers), with an approve link on one row.
+  3. Admin confirmation that the driver is approved and can now sign in with SMS. Closing action may link to ../driver/01-sign-in.html because J-03 returns to R-02. That cross-folder href is the journey return, not a new feature.
+- On design/driver/01-sign-in.html, keep the existing verified path ("Verify and continue" -> 02-offline.html). Add a second visible choice for the unverified sample path that links to the new blocked screen. One anchor cannot have two destinations, and you must not add script. Log this in docs/decisions.md if you create that file (append one line: ui-ux-designer | screens | chose a second link on driver sign-in for the unverified sample over a scripted branch | wireframes cannot branch one control).
+- First line inside each new body: <!-- R-IDs: R-11 --> or R-12 as appropriate.
+- Sample text and numbers are fake and hardcoded. Every form field has a visible label.
+- Icons: inline SVG or CSS. No remote image URL.
+- Controls that change screens are <a href>, not buttons, not script. No app.js. No persistence, no real requests.
+- Match the existing driver visual language already on the screens (green #0B7347, Plus Jakarta Sans, phone 390x844) so the new screens sit with the current mock-ups. Shared rules that you introduce for more than one new screen go in design/styles.css if that file does not exist yet, or extend it. A rule used on only one screen stays in that file's <style>. Existing screens do not use styles.css; do not migrate them.
+- Update design/index.html: add cards for every new screen under the right <h2> (Driver app, and a new Admin heading). Keep the existing card markup and iframe thumbnail pattern. Do not drop existing cards.
+- Admin screens still use the .screen phone frame from the skill (390x844). Do not invent a desktop layout system.
+
+## Check before you finish
+- R-11 and R-12 each appear on at least one screen.
+- Every new screen links the stylesheet the way you chose and is a card on design/index.html.
+- Every local href in a new or edited screen file points at a file that exists.
+- From the unverified choice on driver sign-in, the forward path reaches the blocked screen and never the ride flow.
+- From the admin list, approve reaches the confirmation, and the confirmation can return to driver sign-in.
+- You did not add reject, suspend, notes, bulk approve, document upload, or helpline chat.
+
+Write files only inside design/, plus an append to docs/decisions.md if you make a decision. Do not edit docs/prd.md, source code, or other docs.
+
+End your final message with the RESULT block from skills/flow:
+RESULT
+Agent: ui-ux-designer
+Input: screens
+Outcome: done | blocked | question | failed
+Verdict: PASS | FAIL | SHIP | BLOCK | -
+Summary: <1-2 lines>
+Requirements: <R-IDs covered>
+Handoffs: -
+Resolved: -
+Question: -
+
+Also list the new and edited file paths.
+
 

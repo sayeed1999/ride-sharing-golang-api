@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin: Pending</title>
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+<!-- R-IDs: R-12 -->
+<div class="screen admin">
+  <div class="top">
+    <h1>Drivers</h1>
+    <a class="out" href="01-sign-in.html">Sign out</a>
+  </div>
+  <div class="field">
+    <label for="phone">Search by phone number</label>
+    <!-- A matching number opens 07-search.html. No match opens 08-no-driver.html. Typing is not a control on this screen. -->
+    <input id="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="01700-000001">
+  </div>
+  <div class="tabs">
+    <span class="on">Pending (3)</span>
+    <a href="03-approved.html">Approved (2)</a>
+    <a href="05-suspended.html">Suspended (1)</a>
+  </div>
+  <div>
+    <div class="row">
+      <div class="who">
+        <b>01700-000001</b>
+        <span>Sample Driver 1</span>
+      </div>
+      <a class="act" href="03-approved.html">Approve</a>
+    </div>
+    <div class="row">
+      <div class="who">
+        <b>01800-000002</b>
+        <span>Sample Driver 2</span>
+      </div>
+      <a class="act" href="03-approved.html">Approve</a>
+    </div>
+    <div class="row">
+      <div class="who">
+        <b>01900-000003</b>
+        <span>Sample Driver 3</span>
+      </div>
+      <a class="act" href="03-approved.html">Approve</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
