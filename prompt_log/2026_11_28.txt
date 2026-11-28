@@ -1,0 +1,82 @@
+[2026-11-28T21:20:00+06:00] [prompt]
+You are the product-owner agent. Follow skills/flow and skills/write-prd exactly. Do one input: notes + design. Stage is MVP (default). Do not start another agent. Do not write architecture, API contracts, or code.
+
+## Workspace
+/Users/sayeed_1999/Dev/ride-sharing-golang-api
+
+## User request (verbatim intent)
+The client provided designs in the design/ folder. They want an MVP of a ride sharing product with two separate apps: one customer app and one driver app.
+
+## What you must read first
+1. /Users/sayeed_1999/.cursor/skills/flow/SKILL.md
+2. /Users/sayeed_1999/.cursor/skills/write-prd/SKILL.md
+3. All files under /Users/sayeed_1999/Dev/ride-sharing-golang-api/design/
+   - design/index.html (gallery)
+   - Customer: 01-sign-in, 02-home (nearby drivers), 03-destination, 04-fare-and-request, 05-finding-driver, 06-driver-on-the-way, 07-on-trip, 08-pay-driver
+   - Driver: 01-sign-in, 02-offline, 03-nearby-requests, 04-request-details, 05-go-to-pickup, 06-at-pickup, 07-on-trip, 08-collect-cash
+4. Open handoffs in handoffs/ addressed To: product-owner (handle first if they block you).
+5. You may skim docs/specs/TRIP.md and docs/specs/DRIVER_LOCATION.md only to understand existing product behavior the client already has in the backend. Do NOT copy technical terms (endpoints, tables, schemas, JWT, Redis, GORM) into the PRD. Behavior in the designs and this request is the source of truth for the PRD. If spec and designs disagree, prefer the designs and list the conflict under Open questions.
+
+## Flow
+- Append the complete prompt you received to prompt_log/YYYY_MM_DD.txt (today is 2026-11-28, timezone UTC+6). Create folder/file if missing. Never edit earlier entries. Format: [<ISO-8601 with offset>] [prompt] then verbatim prompt then blank line.
+- Requires: none for product-owner writing a new PRD from notes/design.
+- If docs/prd.md already exists, update it; do not invent a second product. Keep IDs sequential; never renumber.
+- Log decisions in docs/decisions.md when you choose among reasonable options that are easy to change later.
+- Ask (outcome question) only for scope/auth/data-model/stack issues that are hard to undo. Send all open questions together. Leave files usable.
+
+## Product constraints from the user
+- MVP only. At most 10 requirements. Extra go to Out of Scope.
+- Two separate apps: customer and driver (not one combined app).
+- Designs are mobile mock-ups; platform should reflect mobile apps (android and ios) unless a design clearly implies web-only.
+- Payment in the mock-ups is cash to the driver at the end of the trip. Do not invent cards, wallets, ratings, chat, or surge unless the HTML actually shows them.
+- One requirement = one testable behavior. Split "and" behaviors.
+- 1 to 3 acceptance criteria per requirement, Given/When/Then, observable by a user.
+- Every MUST requirement appears in at least one key journey.
+- Status DRAFT. Do not set APPROVED.
+- NEVER use tech terms: endpoints, tables, frameworks, screen names as requirement titles (user-facing language only).
+
+## Likely journeys to cover (from designs; confirm by reading HTML copy/buttons)
+Customer: sign in → see nearby drivers → choose destination → see fare and request a ride → wait while finding a driver → driver on the way → on trip → pay driver in cash.
+Driver: sign in → start offline → go online and see nearby requests → open request details → go to pickup → at pickup → on trip → collect cash.
+You may need to compress into ≤10 MUST requirements (e.g. auth per role, request ride, match/accept, live trip progress, cash settlement, driver availability). Put nice-to-haves in Out of Scope or SHOULD only if they still fit the 10-cap for MVP files — MVP stage at most 10 requirement files total.
+
+## Outputs
+- docs/prd.md (brief + index)
+- docs/prd/R-NN.md one file per requirement
+- docs/decisions.md lines for any choices you make
+- prompt_log entry
+- RESULT block at the end of your reply (flow format)
+
+Return to the parent: the RESULT block, a short user-facing summary of the PRD (goals, roles, requirement list, journeys, out of scope, open questions), and whether you need the user to approve or answer questions before architect runs.
+
+[2026-11-28T21:47:00+06:00] [prompt]
+User decision (verbatim intent): all yes, follow the recommended options for MVP. Approve R-01 through R-10.
+
+You are still product-owner. Follow skills/flow and skills/write-prd. Do one input: approve R-01 through R-10 plus answers to the open questions.
+
+Workspace: /Users/sayeed_1999/Dev/ride-sharing-golang-api
+Today: 2026-11-28, timezone UTC+6. Log this prompt to prompt_log/YYYY_MM_DD.txt as required by flow. Do not start another agent. Do not write architecture or code.
+
+## Approvals
+Set Status: APPROVED on R-01, R-02, R-03, R-04, R-05, R-06, R-07, R-08, R-09, R-10 in both each requirement file and the index in docs/prd.md section 4.
+
+## Answers to open questions (use your prior recommendations)
+1. Sign-in: Keep SMS Bangladesh mobile number (+880) and 4-digit SMS code with no password, as in the designs. Do not keep the existing product's different sign-in for this MVP product.
+2. Location / availability: Follow the designs — idle nearby drivers on the customer map, and driver online/offline with a list of nearby open requests.
+3. Pickup: Keep the "I've arrived / waiting at pickup" step; tell the customer the driver is there. Do not skip from accepted straight to starting the trip.
+4. Matching: Nearby-only — request sent to a few nearby drivers (as in design copy), not an open pool.
+5. Fare: A fixed sample fare (e.g. ৳280, 8.4 km, 28 min as shown) is enough for MVP. No real pricing rule yet.
+6. Home menu: Unused in MVP.
+7. Driver accounts: Created and verified outside these apps. Team verifies licence and vehicle before first sign-in. None of that verification flow is in these apps.
+
+## After applying answers
+- Fold settled answers into the requirement files where they change observable behavior (acceptance criteria / one-sentence behavior), still without tech terms, endpoints, tables, or frameworks.
+- Remove items from section 7 Open questions that are now decided. If none remain, set Open questions to None.
+- Move anything newly confirmed as out of scope into section 6 if not already there (existing product sign-in, open pool matching, skip-arrived, real pricing rule, home menu, in-app driver verification).
+- Log decisions in docs/decisions.md (one line each): product-owner | approve | chose X over Y | reason.
+- Keep Stage MVP, Priority MUST. Never renumber IDs. Do not add requirements beyond the 10 cap.
+- Leave files usable.
+
+Return RESULT block plus a short user-facing summary of what is now APPROVED and how the open questions were closed. Architect may run after this if Outcome is done.
+
+
